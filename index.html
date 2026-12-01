@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#E31E24">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("uafci-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <link rel="stylesheet" href="css/style.css">
 
 </head>
@@ -18,13 +19,20 @@
     <img src="images/emblem-circle.png" alt="UAFCI logo" width="50" height="50">
     <span><b><span class="u">UAFCI</span></b><small>United Apostolic Faith Church International</small></span>
   </a>
+  <button class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Dark mode">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4 7 15.6l1.4 1.4-2.8 2.8zM15.6 7 18.4 4.2l1.4 1.4L17 8.4z"/></svg>
+  </button>
   <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="nav" aria-label="Main">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="about.html">About us</a>
-    <a href="assemblies.html">Assemblies</a>
-    <a href="contact.html">Contact</a>
-    <a class="btn" href="assemblies.html">Find an assembly</a>
+    <div class="item"><a href="index.html" aria-current="page">Home</a></div>
+    <div class="item has-sub"><a href="about.html">About Us</a><ul class="sub"><li><a href="vision.html">Vision</a></li><li><a href="mission.html">Mission</a></li><li><a href="leadership.html">Our Leadership</a></li><li><a href="history.html">History</a></li><li><a href="faith.html">Confession of faith</a></li><li class="has-sub"><a href="provinces.html">Provinces</a><ul class="sub flyout" id="prov-menu"></ul></li></ul></div>
+    <div class="item has-sub"><a href="gallery.html">Gallery</a><ul class="sub"><li><a href="pictures.html">Service Pictures</a></li><li><a href="videos.html">Videos</a></li></ul></div>
+    <div class="item has-sub"><a href="departments.html">Departments</a><ul class="sub"><li><a href="dept-women.html">Women</a></li><li><a href="dept-men.html">Men</a></li><li><a href="dept-youth.html">Youth</a></li><li><a href="dept-children.html">Children</a></li><li><a href="dept-choir.html">Choir and Music</a></li><li><a href="dept-evangelism.html">Evangelism</a></li></ul></div>
+    <div class="item has-sub"><a href="payments.html">Payments</a><ul class="sub"><li><a href="pay-tithes.html">Tithes and Offerings</a></li><li><a href="pay-building.html">Building Fund</a></li><li><a href="pay-mission.html">Mission Support</a></li></ul></div>
+    <div class="item has-sub"><a href="projects.html">Projects</a><ul class="sub"><li><a href="proj-developmental.html">Developmental Projects</a></li><li><a href="proj-future.html">Future Plans</a></li></ul></div>
+    <div class="item has-sub"><a href="assemblies.html">Get Connected</a><ul class="sub"><li><a href="assemblies.html">Find an assembly</a></li><li><a href="prayer.html">Prayer request</a></li><li><a href="departments.html">Join a department</a></li></ul></div>
+    <div class="item has-sub"><a href="contact.html">Contact Us</a><ul class="sub"><li><a href="contact.html">Head office</a></li><li><a href="message.html">Send a message</a></li></ul></div>
   </nav>
 </div></header>
 <main id="main">
@@ -66,13 +74,13 @@
   </div>
 </section>
 
-<section class="block tint">
+<section class="block tint" id="sermon">
   <div class="wrap">
     <div class="section-head">
-      <div><h2>Find your assembly</h2><p>Select any card to see the pastor, address, service times and a map.</p></div>
-      <a class="btn ghost" href="assemblies.html">See all <span data-count>18</span> assemblies</a>
+      <div><h2>Latest sermon</h2><p>Listen to the most recent message from the pulpit.</p></div>
+      <a class="btn ghost" href="gallery.html#videos">More sermons</a>
     </div>
-    <div class="cards" id="assembly-grid" data-limit="8"></div>
+    <div class="sermon" id="sermon-box"></div>
   </div>
 </section>
 
@@ -108,6 +116,10 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About us</a></li>
         <li><a href="assemblies.html">All assemblies</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="payments.html">Payments</a></li>
+        <li><a href="projects.html">Projects</a></li>
         <li><a href="contact.html">Contact us</a></li>
         <li><a data-mailto href="#">info@example.org</a></li>
         <li><a data-tel href="#">+263 7X XXX XXXX</a></li>
